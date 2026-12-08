@@ -14,11 +14,22 @@ import type {
   User,
 } from "../types";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+const isLocalHost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
 
-export const WS_BASE_URL =
-  import.meta.env.VITE_WS_URL || "ws://localhost:8000/ws/buses";
+const DEFAULT_API_BASE = isLocalHost
+  ? "http://localhost:8000/api/v1"
+  : "https://transit-hub.onrender.com/api/v1";
+
+const DEFAULT_WS_URL = isLocalHost
+  ? "ws://localhost:8000/ws/buses"
+  : "wss://transit-hub.onrender.com/ws/buses";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE;
+
+export const WS_BASE_URL = import.meta.env.VITE_WS_URL || DEFAULT_WS_URL;
 
 const ACCESS_KEY = "transithub_access_token";
 const REFRESH_KEY = "transithub_refresh_token";
