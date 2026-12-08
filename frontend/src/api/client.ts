@@ -27,9 +27,21 @@ const DEFAULT_WS_URL = isLocalHost
   ? "ws://localhost:8000/ws/buses"
   : "wss://transit-hub.onrender.com/ws/buses";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE;
+const envApiBase = import.meta.env.VITE_API_BASE_URL;
+const envWsUrl = import.meta.env.VITE_WS_URL;
 
-export const WS_BASE_URL = import.meta.env.VITE_WS_URL || DEFAULT_WS_URL;
+const isEnvLocal = (url?: string) =>
+  Boolean(url && (url.includes("localhost") || url.includes("127.0.0.1")));
+
+const API_BASE_URL =
+  !isLocalHost && (!envApiBase || isEnvLocal(envApiBase))
+    ? DEFAULT_API_BASE
+    : envApiBase || DEFAULT_API_BASE;
+
+export const WS_BASE_URL =
+  !isLocalHost && (!envWsUrl || isEnvLocal(envWsUrl))
+    ? DEFAULT_WS_URL
+    : envWsUrl || DEFAULT_WS_URL;
 
 const ACCESS_KEY = "transithub_access_token";
 const REFRESH_KEY = "transithub_refresh_token";
